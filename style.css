@@ -1,0 +1,279 @@
+:root {
+  --bg-color: #f2f4f6;
+  --card-bg: #ffffff;
+  --text-main: #1f2937;
+  --text-sub: #6b7280;
+  --primary: #2563eb;       /* 科技藍 */
+  --primary-light: #eff6ff;
+  --border: #e5e7eb;
+  --nav-height: 65px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode {
+  --bg-color: #111827;
+  --card-bg: #1f2937;
+  --text-main: #f9fafb;
+  --text-sub: #9ca3af;
+  --primary: #60a5fa;
+  --primary-light: #1e3a8a;
+  --border: #374151;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* 移除手機點擊藍框 */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding-bottom: calc(var(--nav-height) + 20px); /* 留位給底部導航 */
+  transition: background 0.3s ease;
+}
+
+/* Header */
+.mobile-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px); /* 毛玻璃特效 */
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+body.dark-mode .mobile-header {
+  background: rgba(31, 41, 55, 0.9);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.header-text h1 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.header-text p {
+  font-size: 0.75rem;
+  color: var(--text-sub);
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+/* Content Layout */
+.content-scroll {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.card-header h3 {
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hero Card */
+.hero-card {
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary), #3b82f6);
+  color: white;
+}
+
+.hero-card .status-badge {
+  background: rgba(255,255,255,0.2);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-card h2 { margin-bottom: 5px; }
+.hero-card p { opacity: 0.9; font-size: 0.9rem; margin-bottom: 20px; }
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255,255,255,0.1);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.stat { display: flex; flex-direction: column; }
+.stat-val { font-weight: 700; font-size: 1.1rem; }
+.stat-label { font-size: 0.75rem; opacity: 0.8; }
+
+/* Quotes */
+.quote-box {
+  background: var(--bg-color);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  border-left: 4px solid var(--primary);
+}
+
+.quote-text { font-style: italic; font-size: 1rem; margin-bottom: 8px; }
+.quote-author { font-size: 0.85rem; color: var(--text-sub); }
+
+.quote-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.control-btn {
+  background: var(--bg-color);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.control-btn.main {
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  padding: 8px 20px;
+}
+
+/* Projects */
+.project-preview {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.project-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.project-info {
+  padding: 15px;
+}
+
+.tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+}
+
+.tags span {
+  font-size: 0.75rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Contact Grid */
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-color);
+  padding: 15px;
+  border-radius: 12px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: transform 0.1s;
+}
+
+.social-item:active { transform: scale(0.95); }
+.social-item i { font-size: 1.5rem; margin-bottom: 5px; color: var(--primary); }
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background: var(--card-bg);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 1000;
+  padding-bottom: env(safe-area-inset-bottom); /* 適配 iPhone X+ 底部橫條 */
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-sub);
+  font-size: 0.75rem;
+  gap: 4px;
+}
+
+.nav-item i {
+  font-size: 1.5rem;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  margin-top: 10px;
+}
